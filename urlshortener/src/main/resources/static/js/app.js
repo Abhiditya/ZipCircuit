@@ -8,8 +8,6 @@ let currentShortUrl = '';
 async function shortenUrl() {
     const urlInput = document.getElementById('urlInput');
     const url = urlInput.value.trim();
-    const resultDiv = document.getElementById('result');
-    const errorDiv = document.getElementById('error');
     const shortenBtn = document.getElementById('shortenBtn');
     
     if (!url) {
@@ -61,7 +59,6 @@ async function loadStats() {
         const urls = await response.json();
         
         updateStatistics(urls);
-        displayRecentUrls(urls);
         
     } catch (error) {
         console.error('Failed to load stats:', error);
@@ -77,34 +74,6 @@ function updateStatistics(urls) {
     
     document.getElementById('totalUrls').textContent = totalUrls;
     document.getElementById('totalClicks').textContent = totalClicks;
-}
-
-/**
- * Display recent URLs in the list
- */
-function displayRecentUrls(urls) {
-    const urlListDiv = document.getElementById('urlList');
-    urlListDiv.innerHTML = '';
-    
-    // Show last 5 URLs, most recent first
-    urls.slice(-5).reverse().forEach(url => {
-        const urlItem = createUrlItem(url);
-        urlListDiv.appendChild(urlItem);
-    });
-}
-
-/**
- * Create a URL item element
- */
-function createUrlItem(url) {
-    const urlItem = document.createElement('div');
-    urlItem.className = 'url-item';
-    urlItem.innerHTML = `
-        <h4>${url.originalUrl}</h4>
-        <p>Short: ${url.shortUrl}</p>
-        <p>Clicks: ${url.clickCount}</p>
-    `;
-    return urlItem;
 }
 
 /**

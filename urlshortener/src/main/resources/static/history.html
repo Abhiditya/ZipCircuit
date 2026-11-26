@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL History — ZipCircuit</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container history-container">
+        <div class="history-header">
+            <div>
+                <h1>URL History</h1>
+                <p class="subtitle">All shortened links and their stats</p>
+            </div>
+            <a href="/" class="nav-link">&larr; Back to Shortener</a>
+        </div>
+
+        <div class="history-controls">
+            <input type="text" id="filterInput" placeholder="Filter by URL or code...">
+            <span class="history-count" id="historyCount"></span>
+        </div>
+
+        <div id="historyList" class="history-list">
+            <p class="history-empty">Loading...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>ZipCircuit &middot; URL Shortener</p>
+    </footer>
+
+    <script src="/js/history.js"></script>
+</body>
+</html>

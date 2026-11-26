@@ -3,6 +3,7 @@ package com.abhiditya.urlshortener.service;
 import com.abhiditya.urlshortener.model.Url;
 import com.abhiditya.urlshortener.repository.UrlRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,11 +15,14 @@ public class UrlService {
     @Autowired
     private UrlRepository urlRepository;
     
+    @Value("${app.base-url:http://localhost:8080}")
+    private String baseUrl;
+    
     private final AtomicLong counter = new AtomicLong(1);
     
     public Url shortenUrl(String originalUrl) {
         String shortCode = generateUniqueShortCode();
-        String shortUrl = "http://localhost:8080/" + shortCode;
+        String shortUrl = baseUrl + "/z/" + shortCode;
         
         Url url = new Url(originalUrl, shortUrl);
         url.setShortCode(shortCode);

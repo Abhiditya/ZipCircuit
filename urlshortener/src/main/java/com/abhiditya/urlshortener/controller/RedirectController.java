@@ -18,7 +18,7 @@ public class RedirectController {
         return "forward:/index.html";
     }
 
-    @GetMapping("/{shortCode:[a-zA-Z0-9]+}")
+    @GetMapping({"/z/{shortCode}", "/{shortCode:[a-zA-Z0-9]+}"})
     public RedirectView redirect(@PathVariable String shortCode) {
         var url = urlService.getOriginalUrl(shortCode);
         if (url == null) {
